@@ -25,6 +25,9 @@ public class BedrockDisconnectReasons {
         map.put(TransportDisconnectReason.ABORTED_BY_REMOTE_PEER, CLOSED);
         map.put(TransportDisconnectReason.DISCONNECTED, DISCONNECTED);
         map.put(TransportDisconnectReason.TIMED_OUT, TIMEOUT);
+        // A NetherNet peer that stopped answering ICE checks, which is a timeout to the player
+        map.put(TransportDisconnectReason.CONNECTION_LOST, TIMEOUT);
+        map.put(TransportDisconnectReason.TRANSPORT_FAILED, UNKNOWN);
         map.put(TransportDisconnectReason.BAD_PACKET, REMOVED);
 
         return Collections.unmodifiableMap(map);

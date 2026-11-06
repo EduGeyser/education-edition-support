@@ -29,13 +29,33 @@ public class BedrockPeerDisconnectReasonTest {
     }
 
     @Test
-    public void aReasonWithoutABedrockStringKeepsItsName() throws Exception {
+    public void aLostConnectionHasTimedOut() throws Exception {
         BedrockPeer peer = peer();
         BedrockSession session = peer.sessions.get(0);
 
         peer.userEventTriggered(null, TransportDisconnectReason.CONNECTION_LOST);
 
-        assertEquals("CONNECTION_LOST", session.getDisconnectReason());
+        assertEquals(BedrockDisconnectReasons.TIMEOUT, session.getDisconnectReason());
+    }
+
+    @Test
+    public void aFailedTransportIsLost() throws Exception {
+        BedrockPeer peer = peer();
+        BedrockSession session = peer.sessions.get(0);
+
+        peer.userEventTriggered(null, TransportDisconnectReason.TRANSPORT_FAILED);
+
+        assertEquals(BedrockDisconnectReasons.UNKNOWN, session.getDisconnectReason());
+    }
+
+    @Test
+    public void aReasonWithoutABedrockStringKeepsItsName() throws Exception {
+        BedrockPeer peer = peer();
+        BedrockSession session = peer.sessions.get(0);
+
+        peer.userEventTriggered(null, TransportDisconnectReason.QUEUE_TOO_LONG);
+
+        assertEquals("QUEUE_TOO_LONG", session.getDisconnectReason());
     }
 
     @Test
